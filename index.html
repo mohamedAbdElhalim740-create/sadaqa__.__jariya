@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>صدقة جارية | الحاجة أم وجيه</title>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-gold: #D4AF37;
+            --secondary-gold: #FFF8DC;
+            --dark-bg: #0f1014;
+            --card-bg: rgba(20, 20, 25, 0.95);
+            --glow: 0 0 15px rgba(212, 175, 55, 0.3);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Cairo', sans-serif;
+        }
+
+        body {
+            background-color: var(--dark-bg);
+            background-image: radial-gradient(circle at center, #1a1c24 0%, #000000 100%);
+            color: white;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            overflow-x: hidden;
+            padding: 20px;
+        }
+
+        /* زخرفة إسلامية خلفية */
+        .islamic-pattern {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-image: url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDAiIGhlaWdodD0iNDAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PHBhdGggZD0iTTIwIDIwbDkgOU0yMCAyMGwtOSA5TTIwIDIwbDktOU0yMCAyMGwtOS05IiBzdHJva2U9InJnYmEoMjEyLCAxNzUsIDU1LCAwLjAzKSIgc3Ryb2tlLXdpZHRoPSIxIi8+PC9zdmc+');
+            z-index: -1;
+            opacity: 0.5;
+        }
+
+        .container {
+            background: var(--card-bg);
+            border: 1px solid var(--primary-gold);
+            border-radius: 25px;
+            padding: 40px 20px;
+            width: 100%;
+            max-width: 450px;
+            text-align: center;
+            box-shadow: 0 0 40px rgba(0,0,0,0.8), inset 0 0 20px rgba(212, 175, 55, 0.05);
+            position: relative;
+        }
+
+        /* إطار الصورة */
+        .profile-frame {
+            width: 140px;
+            height: 140px;
+            margin: -80px auto 20px;
+            border-radius: 50%;
+            padding: 5px;
+            background: linear-gradient(45deg, var(--primary-gold), #FFF, var(--primary-gold));
+            box-shadow: 0 0 25px rgba(212, 175, 55, 0.6);
+            animation: borderRotate 4s linear infinite;
+        }
+        
+        .profile-img {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid var(--dark-bg);
+            background-color: #333; /* لون احتياطي لو الصورة مش موجودة */
+        }
+
+        h1 {
+            color: var(--primary-gold);
+            font-size: 1.5rem;
+            margin-bottom: 5px;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .subtitle {
+            color: #aaa;
+            font-size: 0.9rem;
+            margin-bottom: 25px;
+        }
+
+        /* صندوق الدعاء المتغير */
+        .dua-box {
+            background: rgba(212, 175, 55, 0.1);
+            border-right: 3px solid var(--primary-gold);
+            border-left: 3px solid var(--primary-gold);
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 10px;
+            min-height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .dua-text {
+            font-family: 'Amiri', serif;
+            font-size: 1.1rem;
+            color: var(--secondary-gold);
+            line-height: 1.6;
+        }
+
+        /* شاشة العداد */
+        .counter-box {
+            background: #000;
+            border: 1px solid #333;
+            border-radius: 15px;
+            padding: 20px;
+            margin: 20px 0;
+            box-shadow: inset 0 0 15px rgba(0,0,0,0.9);
+        }
+
+        .zikr-current {
+            font-size: 1.4rem;
+            color: #fff;
+            margin-bottom: 10px;
+            font-weight: bold;
+        }
+
+        .count-number {
+            font-size: 3.5rem;
+            color: var(--primary-gold);
+            font-family: 'Courier New', monospace;
+            font-weight: bold;
+            text-shadow: 0 0 10px rgba(212, 175, 55, 0.5);
+        }
+
+        /* الزر الرئيسي */
+        .main-btn {
+            background: radial-gradient(circle, #D4AF37 0%, #8a6e1c 100%);
+            width: 100%;
+            padding: 20px;
+            border: none;
+            border-radius: 50px;
+            color: #fff;
+            font-size: 1.5rem;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.4), 0 0 15px rgba(212, 175, 55, 0.4);
+            transition: transform 0.1s, box-shadow 0.1s;
+            margin-bottom: 15px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .main-btn:active {
+            transform: scale(0.98);
+            box-shadow: 0 5px 10px rgba(0,0,0,0.4);
+        }
+        
+        /* تأثير اللمعة على الزر */
+        .main-btn::before {
+            content: '';
+            position: absolute;
+            top: 0; left: -100%;
+            width: 50%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+            transform: skewX(-20deg);
+            animation: shine 3s infinite;
+        }
+
+        @keyframes shine {
+            0% { left: -100%; }
+            20% { left: 200%; }
+            100% { left: 200%; }
+        }
+
+        .controls {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+        }
+
+        .small-btn {
+            background: transparent;
+            border: 1px solid #555;
+            color: #aaa;
+            padding: 8px 15px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: 0.3s;
+        }
+
+        .small-btn:hover {
+            border-color: var(--primary-gold);
+            color: var(--primary-gold);
+        }
+
+        .share-btn {
+            color: var(--primary-gold);
+            border-color: var(--primary-gold);
+        }
+
+        footer {
+            margin-top: 30px;
+            font-size: 0.8rem;
+            color: #555;
+            letter-spacing: 1px;
+        }
+        
+        footer span {
+            color: var(--primary-gold);
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="islamic-pattern"></div>
+
+    <div class="container">
+        <div class="profile-frame">
+            <img src="52783.jpg" alt="المرحومة الحاجة أم وجيه" class="profile-img" onerror="this.src='https://via.placeholder.com/150/D4AF37/000000?text=أم+وجيه'">
+        </div>
+
+        <header>
+            <h1>صدقة جارية</h1>
+            <div class="subtitle">عن روح المغفور لها بإذن الله<br><strong>الحاجة أم وجيه</strong></div>
+        </header>
+
+        <div class="dua-box">
+            <p class="dua-text" id="duaText">اللهم اغفر لها وارحمها وعافها واعف عنها</p>
+        </div>
+
+        <div class="counter-box">
+            <div class="zikr-current" id="zikrText">سبحان الله</div>
+            <div class="count-number" id="counter">0</div>
+        </div>
+
+        <button class="main-btn" id="tasbeehBtn">اضغط للتسبيح</button>
+
+        <div class="controls">
+            <button class="small-btn" id="resetBtn">تصفير العداد</button>
+            <button class="small-btn share-btn" id="shareBtn">مشاركة الصدقة</button>
+        </div>
+
+        <footer>
+            Designed by <span>Mohamed Abd Elhalim</span>
+        </footer>
+    </div>
+
+    <script>
+        // البيانات
+        let count = parseInt(localStorage.getItem('omWagehCount')) || 0;
+        let zikrIndex = 0;
+        
+        const zikrList = [
+            "سبحان الله",
+            "الحمد لله",
+            "لا إله إلا الله",
+            "الله أكبر",
+            "لا حول ولا قوة إلا بالله",
+            "أستغفر الله العظيم",
+            "اللهم صل على محمد"
+        ];
+
+        const duaList = [
+            "اللهم اجعل قبرها روضة من رياض الجنة",
+            "اللهم آنس وحشتها وارحم غربتها",
+            "اللهم أبدلها داراً خيراً من دارها وأهلاً خيراً من أهلها",
+            "اللهم اجعل هذا العمل في ميزان حسناتها",
+            "اللهم يمن كتابها ويسر حسابها",
+            "اللهم اغفر لها وارحمها وتجاوز عن سيئاتها"
+        ];
+
+        // العناصر
+        const counterEl = document.getElementById('counter');
+        const zikrEl = document.getElementById('zikrText');
+        const duaEl = document.getElementById('duaText');
+        const btn = document.getElementById('tasbeehBtn');
+        const resetBtn = document.getElementById('resetBtn');
+        const shareBtn = document.getElementById('shareBtn');
+
+        // التحديث الأولي
+        updateDisplay();
+        rotateDua();
+
+        // منطق الزر
+        btn.addEventListener('click', () => {
+            count++;
+            
+            // اهتزاز بسيط
+            if (navigator.vibrate) navigator.vibrate(30);
+
+            // تغيير الذكر كل 33 عدة
+            if (count % 33 === 0) {
+                zikrIndex = (zikrIndex + 1) % zikrList.length;
+                animateText(zikrEl);
+            }
+
+            updateDisplay();
+            saveData();
+            
+            // تأثير بصري
+            createRipple(btn);
+        });
+
+        // تصفير
+        resetBtn.addEventListener('click', () => {
+            if(confirm('هل تريد تصفير العداد والبدء من جديد؟')) {
+                count = 0;
+                zikrIndex = 0;
+                updateDisplay();
+                saveData();
+            }
+        });
+
+        // مشاركة
+        shareBtn.addEventListener('click', () => {
+            if (navigator.share) {
+                navigator.share({
+                    title: 'صدقة جارية للحاجة أم وجيه',
+                    text: 'شاركنا الأجر والثواب بقراءة الأذكار والدعاء للمرحومة بإذن الله الحاجة أم وجيه.',
+                    url: window.location.href
+                });
+            } else {
+                alert('انسخ الرابط وشاركه مع أحبابك: ' + window.location.href);
+            }
+        });
+
+        // وظائف مساعدة
+        function updateDisplay() {
+            counterEl.textContent = count.toLocaleString('ar-EG');
+            zikrEl.textContent = zikrList[zikrIndex];
+        }
+
+        function saveData() {
+            localStorage.setItem('omWagehCount', count);
+        }
+
+        function rotateDua() {
+            setInterval(() => {
+                const randomDua = duaList[Math.floor(Math.random() * duaList.length)];
+                duaEl.style.opacity = 0;
+                setTimeout(() => {
+                    duaEl.textContent = randomDua;
+                    duaEl.style.opacity = 1;
+                }, 500);
+            }, 5000); // تغيير الدعاء كل 5 ثواني
+        }
+
+        function animateText(element) {
+            element.style.transform = "scale(0.8)";
+            setTimeout(() => element.style.transform = "scale(1)", 200);
+        }
+
+        // تأثير الموجة عند الضغط
+        function createRipple(button) {
+            const circle = document.createElement("span");
+            const diameter = Math.max(button.clientWidth, button.clientHeight);
+            const radius = diameter / 2;
+            
+            circle.style.width = circle.style.height = `${diameter}px`;
+            circle.style.left = "50%";
+            circle.style.top = "50%";
+            circle.style.position = "absolute";
+            circle.style.transform = "translate(-50%, -50%) scale(0)";
+            circle.style.background = "rgba(255, 255, 255, 0.3)";
+            circle.style.borderRadius = "50%";
+            circle.style.animation = "ripple 0.6s linear";
+            
+            const rippleStyle = document.createElement("style");
+            rippleStyle.innerHTML = `@keyframes ripple { to { transform: translate(-50%, -50%) scale(4); opacity: 0; } }`;
+            document.head.appendChild(rippleStyle);
+
+            button.appendChild(circle);
+            setTimeout(() => circle.remove(), 600);
+        }
+    </script>
+</body>
+</html>
